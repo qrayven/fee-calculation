@@ -1,0 +1,59 @@
+IOTA Basic Token Fee Report
+Generated: 2026-02-05 19:09:30
+Environment: testnet
+Address: 0xa2e17e20f97355af6491580ff5c11ecefcdcf76ea224d163e5cb92389adf2311
+========================================
+
+1. CREATE TOKEN (Package Publish)
+   Package ID: 0xb59a174bb45baf503844e30c29f5e7a82d8047e8d3e25b0e1863545ea5830d59
+   Computation Cost:    1000000 NANOS
+   Storage Cost:      + 18734000 NANOS
+   Storage Rebate:    - 980400 NANOS
+   Non-refundable:    + 0 NANOS
+   ----------------------------------------
+   NET COST:          = 18753600 NANOS (.018753 IOTA)
+
+2. MINT TOKEN
+   Amount: 1000000000 base units (1000 tokens with 6 decimals)
+   Minted Coin ID: 0xe65b3d503eb7a765e2364ea14732663bc6e20b44287182c48e281ede4c057ba4
+   NOTE: Cost is the same whether you mint 1 or 1 trillion tokens!
+   Computation Cost:    1000000 NANOS
+   Storage Cost:      + 4202800 NANOS
+   Storage Rebate:    - 2781600 NANOS
+   Non-refundable:    + 0 NANOS
+   ----------------------------------------
+   NET COST:          = 2421200 NANOS (.002421 IOTA)
+
+3. TRANSFER TOKEN
+   Amount: 1000000000 base units (1000 tokens - entire coin)
+   Recipient: 0xa2e17e20f97355af6491580ff5c11ecefcdcf76ea224d163e5cb92389adf2311
+   NOTE: Cost is the same whether you transfer 1 or 1 trillion tokens!
+   Computation Cost:    1000000 NANOS
+   Storage Cost:      + 2401600 NANOS
+   Storage Rebate:    - 2401600 NANOS
+   Non-refundable:    + 0 NANOS
+   ----------------------------------------
+   NET COST:          = 1000000 NANOS (.001000 IOTA)
+
+========================================
+FEE SUMMARY
+========================================
+
+Formula: NET COST = Computation + Storage - Rebate + Non-refundable
+
+Operation        | Computation | Storage    | Rebate     | NET COST    | IOTA
+-----------------|-------------|------------|------------|-------------|--------
+CREATE (Publish) | 1000000     | 18734000   | 980400     | 18753600    | .018753
+MINT             | 1000000     | 4202800    | 2781600    | 2421200     | .002421
+TRANSFER         | 1000000     | 2401600    | 2401600    | 1000000     | .001000
+-----------------|-------------|------------|------------|-------------|--------
+TOTAL            |             |            |            | 22174800    | .022174
+
+========================================
+IMPORTANT: TOKEN COST vs AMOUNT
+========================================
+
+The cost of MINT and TRANSFER does NOT depend on the number of tokens!
+The amount is stored as a u64 integer (8 bytes) - same size for any value.
+
+In this test: Minted and transferred 1000 tokens

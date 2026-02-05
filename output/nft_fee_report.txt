@@ -1,0 +1,65 @@
+IOTA Basic NFT Fee Report
+Generated: 2026-02-05 19:09:14
+Environment: testnet
+Address: 0xa2e17e20f97355af6491580ff5c11ecefcdcf76ea224d163e5cb92389adf2311
+========================================
+
+1. CREATE NFT CONTRACT (Package Publish)
+   Package ID: 0xe00b084065201ecb2abf6ec5151a43f1b1dd225183234d428abc0f2b8f6d9596
+   Computation Cost:    1000000 NANOS
+   Storage Cost:      + 18734000 NANOS
+   Storage Rebate:    - 980400 NANOS
+   Non-refundable:    + 0 NANOS
+   ----------------------------------------
+   NET COST:          = 18753600 NANOS (.018753 IOTA)
+
+2. MINT NFT
+   NFT Name: TestNFT_1770314953 (18 characters)
+   Minted NFT ID: 0xcf1f4acc35b2e919f4c8c0e7b1a635c1f1b3a1288bb4bcd03bbcf36f7fccec69
+   NOTE: Cost varies based on data stored in NFT (name length, etc.)
+   Computation Cost:    1000000 NANOS
+   Storage Cost:      + 2447200 NANOS
+   Storage Rebate:    - 980400 NANOS
+   Non-refundable:    + 0 NANOS
+   ----------------------------------------
+   NET COST:          = 2466800 NANOS (.002466 IOTA)
+
+3. TRANSFER NFT
+   NFT ID: 0xcf1f4acc35b2e919f4c8c0e7b1a635c1f1b3a1288bb4bcd03bbcf36f7fccec69
+   Recipient: 0xa2e17e20f97355af6491580ff5c11ecefcdcf76ea224d163e5cb92389adf2311
+   NOTE: Cost is the same regardless of NFT 'value'
+   Computation Cost:    1000000 NANOS
+   Storage Cost:      + 2447200 NANOS
+   Storage Rebate:    - 2447200 NANOS
+   Non-refundable:    + 0 NANOS
+   ----------------------------------------
+   NET COST:          = 1000000 NANOS (.001000 IOTA)
+
+========================================
+FEE SUMMARY
+========================================
+
+Formula: NET COST = Computation + Storage - Rebate + Non-refundable
+
+Operation        | Computation | Storage    | Rebate     | NET COST    | IOTA
+-----------------|-------------|------------|------------|-------------|--------
+CREATE (Publish) | 1000000     | 18734000   | 980400     | 18753600    | .018753
+MINT NFT         | 1000000     | 2447200    | 980400     | 2466800     | .002466
+TRANSFER NFT     | 1000000     | 2447200    | 2447200    | 1000000     | .001000
+-----------------|-------------|------------|------------|-------------|--------
+TOTAL            |             |            |            | 22220400    | .022220
+
+========================================
+NFT vs TOKEN: KEY DIFFERENCES
+========================================
+
+NFT MINT cost depends on the DATA stored:
+  - Name/description length affects storage cost
+  - Additional fields (image URL, attributes) add more cost
+  - Each NFT is a unique object
+
+TOKEN MINT cost is FIXED regardless of amount:
+  - Amount is just a u64 integer (8 bytes)
+  - Minting 1 token costs same as 1 trillion tokens
+
+In this test: NFT Name = 'TestNFT_1770314953' (18 characters)
